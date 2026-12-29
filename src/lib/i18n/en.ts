@@ -10,8 +10,6 @@ export const en = {
 
   // Header
   "header.logoLink": "cp0x home",
-  "header.nav.label": "cp0x sites",
-  "header.nav.permissionless": "Permissionless interfaces",
   "header.switchChain": "Arbitrum",
   "header.switchChain.switching": "Switching",
   "header.switchChain.aria": "Switch wallet network to Arbitrum",
