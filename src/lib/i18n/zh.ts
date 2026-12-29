@@ -12,8 +12,6 @@ export const zh: Record<MessageKey, string> = {
 
   // Header
   "header.logoLink": "cp0x 首页",
-  "header.nav.label": "cp0x 站点",
-  "header.nav.permissionless": "无许可界面",
   "header.switchChain": "Arbitrum",
   "header.switchChain.switching": "切换中",
   "header.switchChain.aria": "将钱包网络切换到 Arbitrum",

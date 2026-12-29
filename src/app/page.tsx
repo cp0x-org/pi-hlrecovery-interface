@@ -11,6 +11,8 @@ import {
   useWalletClient,
 } from "wagmi";
 import { arbitrum } from "wagmi/chains";
+// JSX types of <cp0x-site-menu>; the element itself is registered in Home, after hydration.
+import type {} from "@cp0x/site-menu/react";
 import { useI18n } from "@/components/i18n-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { RecoveryKanban } from "@/components/recovery-kanban";
@@ -325,6 +327,11 @@ function Cp0xLogo() {
 
 export default function Home() {
   const { locale, t } = useI18n();
+  // Registers <cp0x-site-menu>, the top menu of cp0x.com. After hydration: the element writes
+  // an attribute on itself, which the server-rendered markup does not have.
+  useEffect(() => {
+    void import("@cp0x/site-menu");
+  }, []);
   const [walletInput, setWalletInput] = useState("");
   const trimmedWallet = walletInput.trim();
   const hasValidPastedAddress = isAddress(trimmedWallet);
@@ -651,8 +658,10 @@ export default function Home() {
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-[#39454b] bg-[#16161f]/95 backdrop-blur">
-        <div className="mx-auto flex min-h-16 w-full items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+      {/* Opaque, without a backdrop blur: under a blurred header the panel of the site menu could not
+          blur the page behind itself and the page showed through it. */}
+      <header className="sticky top-0 z-20 border-b border-[#39454b] bg-[#16161f]">
+        <div className="mx-auto flex min-h-16 w-full items-center gap-2 px-4 py-2 sm:gap-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <a
               href="https://cp0x.com"
@@ -664,32 +673,13 @@ export default function Home() {
               <HlLogo />
               <Cp0xLogo />
             </a>
-
-            <nav
-              aria-label={t("header.nav.label")}
-              className="hidden items-center gap-1 sm:flex"
-            >
-
-              <a
-                href="https://cp0x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 text-sm font-medium text-[#eeeeee]/70 transition hover:text-[#28e5e5]"
-              >
-                cp0x
-              </a>
-              <a
-                  href="https://pi.cp0x.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 text-sm font-medium text-[#eeeeee]/70 transition hover:text-[#28e5e5]"
-              >
-                {t("header.nav.permissionless")}
-              </a>
-            </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* The top menu of cp0x.com, the same in every cp0x interface: cp0x, Permissionless Interfaces
+              and More. On a narrow screen it is the burger at the end of the row. */}
+          <cp0x-site-menu locale={locale} compact />
+
+          <div className="ml-auto flex items-center gap-2">
             {hasConnectedWallet && !isOnArbitrum ? (
               <button
                 type="button"
